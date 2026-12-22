@@ -1,0 +1,182 @@
+{
+  "brief": [
+    "Prakash",
+    "Cryo-vault sealed. Scout ahead, escort behind.",
+    3.2,
+    "krayo volt sild. skaut ahed, eskort bihaynd."
+  ],
+  "side": [
+    "UNIT-2",
+    "Driver side clear. Stay close.",
+    1.95,
+    "drayver sayd klir. stey klos."
+  ],
+  "rear": [
+    "UNIT-3",
+    "Checking the rear. No tail.",
+    1.85,
+    "CekiN De rir. no teyl."
+  ],
+  "ready": [
+    "UNIT-5",
+    "Mags in. Ready.",
+    1.36,
+    "magz in. redi."
+  ],
+  "warning": [
+    "UNIT-4",
+    "Prakash! Blockade ahead! Brake—",
+    2.25,
+    "prakaS! blokeyd ahed! brey"
+  ],
+  "blast": [
+    "Prakash",
+    "Scout hit! Everyone out! Take cover!",
+    2.7,
+    "skaut hit! evriwan aut! teyk kaver!"
+  ],
+  "blind": [
+    "UNIT-2",
+    "Covering the driver! Move to the truck!",
+    2.5,
+    "kaveriN De drayver! muv tu De trak!"
+  ],
+  "second": [
+    "UNIT-5",
+    "Another rocket!",
+    1.38,
+    "anaDer roket!"
+  ],
+  "wall": [
+    "UNIT-3",
+    "Five, crawl with me! Behind the wall!",
+    2.6,
+    "fayv, krol wiD mi! bihaynd De wol!"
+  ],
+  "parcel": [
+    "Prakash",
+    "The seal held. Where’s Four?",
+    1.85,
+    "De sil held. werz for?"
+  ],
+  "rise": [
+    "UNIT-4",
+    "I’m still here.",
+    1.68,
+    "aym stil hir."
+  ],
+  "contact": [
+    "UNIT-3",
+    "Four! They’re pushing the dhaba wall!",
+    2.5,
+    "for! Deyr puSiN De daba wol!"
+  ],
+  "jammer": [
+    "UNIT-5",
+    "Red antenna! Kill that jammer!",
+    2.3,
+    "red antena! kil Dat jamer!"
+  ],
+  "restored": [
+    "Prakash",
+    "Radar online. Frags at the rear bay.",
+    2.5,
+    "reydar onlayn. fragz at De rir bey."
+  ],
+  "heavy": [
+    "UNIT-2",
+    "Commander at the tanker! Hit the visor!",
+    2.6,
+    "komander at De taNker! hit De vayzor!"
+  ],
+  "drones": [
+    "UNIT-5",
+    "Drones above us!",
+    1.65,
+    "dronz abav as!"
+  ],
+  "clear": [
+    "Prakash",
+    "We’re clear. Five aboard. Parcel secure.",
+    3.4,
+    "wir klir. fayv abord. parsel sikyur."
+  ],
+  "lost": [
+    "UNIT-3",
+    "Four? Come in, Four!",
+    2.4,
+    "for? kam in, for!"
+  ],
+  "cover": [
+    "UNIT-2",
+    "Get down! Let your armour recharge.",
+    2.65,
+    "get daun! let yor armor riCarj."
+  ],
+  "frag": [
+    "UNIT-4",
+    "Frag out!",
+    1.05,
+    "frag aut!"
+  ],
+  "knife": [
+    "UNIT-4",
+    "One down.",
+    1.05,
+    "wan daun."
+  ],
+  "reload": [
+    "UNIT-4",
+    "Reloading!",
+    1.15,
+    "rilodiN!"
+  ],
+  "sweep": [
+    "UNIT-3",
+    "They’re crossing the road!",
+    2.1,
+    "Deyr krosiN De rod!"
+  ],
+  "flank": [
+    "UNIT-5",
+    "Check your six!",
+    1.4,
+    "Cek yor siks!"
+  ],
+  "scan": [
+    "UNIT-3",
+    "I’ll watch the rear. Move up!",
+    2.3,
+    "ayl woC De rir. muv ap!"
+  ],
+  "extract": [
+    "Prakash",
+    "Four, lock the parcel! Meet at the rear bay!",
+    3.1,
+    "for, lok De parsel! mit at De rir bey!"
+  ],
+  "board": [
+    "UNIT-4",
+    "Parcel locked. Back to the truck!",
+    2.5,
+    "parsel lokt. bak tu De trak!"
+  ],
+  "engine": [
+    "Prakash",
+    "Starting up. Clear the right lane!",
+    2.55,
+    "startiN ap. klir De rayt leyn!"
+  ],
+  "last": [
+    "UNIT-5",
+    "Last one in! Shut the door!",
+    1.9,
+    "last wan in! Sat De dor!"
+  ],
+  "escape": [
+    "Prakash",
+    "All five aboard. Take the green gate!",
+    2.9,
+    "ol fayv abord. teyk De grin geyt!"
+  ]
+}

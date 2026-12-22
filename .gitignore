@@ -1,0 +1,6 @@
+node_modules/
+tests/*.png
+tests/test.html
+output/voice-tools/
+output/*.onnx
+output/*.bin

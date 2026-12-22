@@ -1,0 +1,7 @@
+{
+  "Prakash": {"role":"driver", "duty":"Driver", "seat":[0.65,-1.39,0]},
+  "UNIT-2": {"role":"hero", "duty":"Driver-side op", "seat":[-0.69,-1.33,0]},
+  "UNIT-3": {"role":"photo", "duty":"Rear check", "seat":[-0.86,0.18,-0.24]},
+  "UNIT-4": {"role":"phones", "duty":"Earphone op", "seat":[0,0.32,0]},
+  "UNIT-5": {"role":"quiet", "duty":"Support", "seat":[0.86,0.18,0.24]}
+}

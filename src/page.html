@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Operation Satpura Lifeline — Level 1 · The Pench Ambush</title>
+    <style>
+      /* BUNDLE_CSS */
+    </style>
+  </head>
+  <body data-mode="menu">
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="fast" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M2 5l10 7-10 7zM12 5l10 7-10 7z" />
+      </symbol>
+      <symbol id="key" viewBox="0 0 24 24">
+        <rect x="1" y="5" width="22" height="14" rx="2" />
+        <path d="M5 9h1m2 0h1m2 0h1m2 0h1m2 0h1M5 12h1m2 0h1m2 0h1m2 0h1m2 0h1M8 15h8" />
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-5v16l-5-5H3zM15 8q4 4 0 8M18 5q7 7 0 14" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6" /></symbol>
+      <symbol id="blade" viewBox="0 0 100 30"><path d="M4 12h26V6h4v5h61L82 21H34v5h-4v-6H4z"/></symbol>
+      <symbol id="frag" viewBox="0 0 100 30"><path d="M74 7V2h14l7 15-3 1-7-12v3a11 11 0 1 1-11-2"/></symbol>
+      <symbol id="rifle" viewBox="0 0 100 30">
+        <path
+          d="M1 8h22V6h10V3h-4V0h17v3h-5v3h10v2h24V5h3v6h14v-2h7v6h-7v-1H57l-4 3h-6l5 10-9 3-5-13h-6l-5 10-6-2 4-10H14L1 21z"
+        />
+      </symbol>
+      <symbol id="pistol" viewBox="0 0 100 30">
+        <path d="M48 5h5V2h4v2h34V2h3v12H71v6H62l-4 10H46l6-16h-4zM63 14v5h6v-5z" fill-rule="evenodd" />
+      </symbol>
+    </svg>
+    <canvas id="world"></canvas>
+    <div id="poster"><div id="cinders"></div></div>
+    <header class="bar">
+      <div id="place">
+        <svg viewBox="0 0 48 52" class="crest" fill="currentColor" stroke="none">
+          <path
+            d="M24 0L46 8v17q-3 17-22 27Q5 42 2 25V8zM24 3L5 10v15q2 13 19 24 17-11 19-24V10z"
+            fill-rule="evenodd"
+          />
+          <path
+            d="M9 12l9 3-3-5 6 2 3 9 3-9 6-2-3 5 9-3-3 8-9 4 3-5-6 4-6-4 3 5-9-4zM9 21l10 5 2 5-6-4 3 7-6-4zM39 21l-10 5-2 5 6-4-3 7 6-4zM20 32h8l-4 4zM17 35l7 3 7-3-7 9z"
+          />
+        </svg>
+        <div>
+          PENCH TIGER RESERVE<small>NH 44 <b>//</b> SEONI GHATS <b>//</b> 18:42 IST</small>
+        </div>
+      </div>
+      <div class="row">
+        <button id="quality">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 6h4m4 0h12M2 12h12m4 0h4M2 18h6m4 0h10" />
+            <circle cx="8" cy="6" r="2" />
+            <circle cx="16" cy="12" r="2" />
+            <circle cx="10" cy="18" r="2" /></svg
+          >GRAPHICS: <em id="grade">HIGH</em>
+        </button>
+        <button id="soundButton" aria-label="Toggle audio" title="Toggle audio (M)">
+          <svg><use id="soundIcon" href="#sound" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="menu">
+      <div class="eyebrow"><i></i>OPERATION<span></span></div>
+      <h1 aria-label="Satpura Lifeline"><canvas id="logotype" width="1440" height="870"></canvas></h1>
+      <div class="level"><strong>LEVEL 01</strong>THE PENCH AMBUSH</div>
+      <p>Protect the cryo-vault convoy and break through the Syndicate ambush on NH 44.</p>
+      <div class="actions">
+        <button class="primary" id="start">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M5 3l15 9-15 9z" /></svg>START
+          MISSION</button
+        ><button id="skip">
+          <svg><use href="#fast" /></svg>COMBAT ONLY
+        </button>
+      </div>
+      <div id="quickKeys">WASD move / drive &nbsp; · &nbsp; Mouse look &nbsp; · &nbsp; Left attack &nbsp; · &nbsp; Right reload<br>Q / E weapons &nbsp; · &nbsp; Space jump / vault / heave &nbsp; · &nbsp; F interact &nbsp; · &nbsp; Esc pause</div>
+    </main>
+    <footer>
+      <button id="controls">
+        <svg><use href="#key" /></svg>CONTROLS</button
+      ><span>Desktop browser + mouse &amp; keyboard recommended</span>
+    </footer>
+    <div id="story">
+      <small id="scene"></small><div id="task"></div><div id="detail"></div>
+    </div>
+    <div id="prompt"></div>
+    <div id="pov"></div>
+    <div id="black"></div>
+    <div id="guide"></div>
+    <div id="hint"></div>
+    <div id="radarBox"><canvas width="300" height="300" id="radar"></canvas><span id="signal"></span></div>
+    <div id="reticle"><i></i><i></i><i></i><i></i><b></b>
+      <svg id="ring" viewBox="0 0 48 48" hidden><circle cx="24" cy="24" r="21" pathLength="100"/></svg>
+    </div>
+    <div id="boarding">
+      <div id="boardingTitle"><small>ACT 06 &nbsp; // &nbsp; ROADBLOCK CLEAR</small>RETURN TO CONVOY 06</div>
+    </div>
+
+    <aside id="crewPanel">
+      <small id="scattered">ACT 03 &nbsp; // &nbsp; SCATTER</small>
+      <small id="aboard"></small>
+      <div id="manifest"></div>
+    </aside>
+    <div id="hud">
+      <div class="mission">
+        <small id="step"></small>
+        <div id="goal"></div>
+        <div id="progress"></div>
+      </div>
+      <div id="waypoint"></div>
+      <div id="hit">×</div>
+      <div id="damage"></div>
+      <div id="bearing"></div>
+      <div id="markers"></div>
+      <div id="action"></div>
+
+      <div id="vitals">
+        <svg viewBox="0 0 112 112">
+          <g stroke="#ffffff33">
+            <path d="M18 90A51 51 0 1 1 94 90" />
+            <path d="M26 84A41 41 0 1 1 86 84" />
+          </g>
+          <path id="health" stroke="#f5f5ef" pathLength="100" d="M18 90A51 51 0 1 1 94 90" />
+          <path id="armor" stroke="#63dfff" pathLength="100" d="M26 84A41 41 0 1 1 86 84" />
+        </svg>
+        <div><span id="hp"></span><small id="ap"></small></div>
+      </div>
+      <div id="ammoBox">
+        <div class="row">
+          <svg><use href="#rifle" id="weaponIcon" /></svg><span id="mag"></span><span id="reserve"></span>
+        </div>
+        <small id="weaponName"></small>
+        <div id="lock"><kbd>Q / E</kbd> <span id="grenade"></span></div>
+      </div>
+    </div>
+    <div id="radio"><strong></strong><span></span></div>
+    <section id="result">
+      <div class="eyebrow"><i></i>LEVEL 01<span></span></div>
+      <h2 id="outcome"></h2>
+      <p id="summary"></p>
+      <div id="stats"></div>
+      <small id="bonus"></small>
+      <div class="actions">
+        <button class="primary" id="retry"></button><button id="back">MAIN MENU</button>
+      </div>
+    </section>
+    <dialog id="help">
+      <div class="bar">
+        <h3>FIELD CONTROLS</h3>
+        <button id="close" aria-label="Close controls">×</button>
+      </div>
+      <div id="bindings"></div>
+      <p>Press Esc to pause. Click Resume to capture the mouse. If capture is unavailable, move to the edges to turn.</p>
+    </dialog>
+    <dialog id="pause">
+      <h3>MISSION PAUSED</h3>
+      <p>Use W to accelerate and S to brake. Approach low cover to duck. Collect frags at the truck after destroying the jammer.</p>
+      <div id="pauseKeys"></div>
+      <p id="pauseSound"></p>
+      <div class="actions">
+        <button id="resume" class="primary">RESUME</button><button id="quit">MAIN MENU</button>
+      </div>
+    </dialog>
+    <div id="error" hidden></div>
+    <!-- @LICENSE -->
+    <script>
+      @GAME
+    </script>
+  </body>
+</html>

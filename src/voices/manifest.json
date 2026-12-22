@@ -1,0 +1,158 @@
+{
+  "dispatch": {
+    "speaker": "UNIT-5",
+    "voice": "am_fenrir",
+    "text": "UNIT-2, report to Khadki Depot. We leave in five minutes.",
+    "sha256": "29467e5cfe65071377d5214dfdbe31fb8e497057edfc22807eceac4ad4962021"
+  },
+  "brief": {
+    "speaker": "Prakash",
+    "voice": "bm_daniel",
+    "text": "Prakash here. I'm driving the truck. Cryo-vault loaded and sealed.",
+    "sha256": "8e13b56712a8d09f69c6e7a4b710c82f66a8b928a15997a3cabe72453a68714c"
+  },
+  "photo": {
+    "speaker": "UNIT-4",
+    "voice": "bf_emma",
+    "text": "I promised her I'd call from Jabalpur.",
+    "sha256": "51ae13a99d2f00908fd5ad12e2e9a55df5aed5adb8e187b8a121357da1621fdd"
+  },
+  "static": {
+    "speaker": "UNIT-5",
+    "voice": "am_fenrir",
+    "text": "Prakash, radio's dead.",
+    "sha256": "78356d6e7c9aad0bd37a18c3b37e3c8b78f856d477bafabc61b210724e045513"
+  },
+  "brace": {
+    "speaker": "Prakash",
+    "voice": "bm_daniel",
+    "text": "Logs! Tanker across both lanes! Brace!",
+    "sha256": "a143709e27e0cad6756bddba1b8b400fe27ef6d0bfde3e99d7024f6341728653"
+  },
+  "down": {
+    "speaker": "Prakash",
+    "voice": "bm_daniel",
+    "text": "UNIT-2 is down!",
+    "sha256": "4daa1db624c728fe475d22d9cc4dcc5eb5caa361723818403bfc8bbe3adbb9e9"
+  },
+  "rescue": {
+    "speaker": "UNIT-5",
+    "voice": "am_fenrir",
+    "text": "I've got you. Stay with me!",
+    "sha256": "81651f7383e1739cbd6a9ef43bae56ab61e07d0750a1e7d430cba5b4261bafc3"
+  },
+  "rise": {
+    "speaker": "UNIT-3",
+    "voice": "am_puck",
+    "text": "My turn.",
+    "sha256": "09c7495099bda60845935479572209724f5ca9e7cc604d675718b0424ecabdb5"
+  },
+  "handoff": {
+    "speaker": "UNIT-3",
+    "voice": "am_puck",
+    "text": "UNIT-2, take point. I'll cover you.",
+    "sha256": "650d20f4fc51c3d71063614e49a50235c02bf77c9645e3a70d4339c4a3e8f0ca"
+  },
+  "contact": {
+    "speaker": "UNIT-5",
+    "voice": "am_fenrir",
+    "text": "Contact front! Get to the barrier!",
+    "sha256": "a1d43deb8f2ef63a7eade234197e00b9b54bebb94d873cb4b746c9a8e8bb4915"
+  },
+  "jammer": {
+    "speaker": "UNIT-4",
+    "voice": "bf_emma",
+    "text": "See that red pulse? That's the jammer.",
+    "sha256": "d1e01422ae8a7e09c146c9f661bf2872d35de9e57c002c154de68bb7f6ff48a0"
+  },
+  "restored": {
+    "speaker": "UNIT-5",
+    "voice": "am_fenrir",
+    "text": "Radar's back. Frags live!",
+    "sha256": "37b5e084e384fc74a7fd395e34473228708435fe54bc659f55f906068abb240e"
+  },
+  "heavy": {
+    "speaker": "UNIT-5",
+    "voice": "am_fenrir",
+    "text": "Commander at the tanker. Aim for the visor!",
+    "sha256": "e441b3dbf704f1a21adef04e22fda6fc01a836e1da515b942dae09ffd0776033"
+  },
+  "drones": {
+    "speaker": "UNIT-3",
+    "voice": "am_puck",
+    "text": "Drones! Watch your flanks!",
+    "sha256": "ba02c9f290244732498c47a6a85943b845d7bf70b56abd03bf6c27dc630e1598"
+  },
+  "clear": {
+    "speaker": "Prakash",
+    "voice": "bm_daniel",
+    "text": "All five aboard. Vault secure. Next stop, Jabalpur.",
+    "sha256": "1048cfcdfc606ea404bc5acdac4a4dbbc107366a4bce659d5ef4bfaf863b8814"
+  },
+  "lost": {
+    "speaker": "UNIT-4",
+    "voice": "bf_emma",
+    "text": "UNIT-2? Come in, UNIT-2!",
+    "sha256": "0b5cca0df50e79cdb1c0666f2397e1d868c96f89773830248ff4168218c0986f"
+  },
+  "cover": {
+    "speaker": "UNIT-5",
+    "voice": "am_fenrir",
+    "text": "Keep your head down. Let your armour recharge.",
+    "sha256": "84ebd1d312b57b0edaf15f6fb333ca75192db07a51ca7814a866043d19364f04"
+  },
+  "frag": {
+    "speaker": "UNIT-2",
+    "voice": "am_michael",
+    "text": "Frag out!",
+    "sha256": "798b05b686e1f374c1e7adf2f4edfd260ee37f1b02ac251c4e833c38a9be46a8"
+  },
+  "knife": {
+    "speaker": "UNIT-2",
+    "voice": "am_michael",
+    "text": "One down.",
+    "sha256": "684e987f669b5225594ee23a6bd60fec37e22c86981f4b05adde9655537dfb43"
+  },
+  "reload": {
+    "speaker": "UNIT-2",
+    "voice": "am_michael",
+    "text": "Reloading!",
+    "sha256": "b36e7b7b84d6c0f3245a286751c813929d0b72c65344c38c06ee05983ba5b93b"
+  },
+  "sweep": {
+    "speaker": "UNIT-3",
+    "voice": "am_puck",
+    "text": "They're cutting across the road!",
+    "sha256": "5b01df32353eb187fe9d686f1494b365157cb80c752ab943af5e38c10c1ec3f7"
+  },
+  "flank": {
+    "speaker": "UNIT-4",
+    "voice": "bf_emma",
+    "text": "Check your six!",
+    "sha256": "5308429d82be744dc10b5018d50b3ce9e573798df5f96d992d7ec44a48fbbb22"
+  },
+  "scan": {
+    "speaker": "UNIT-4",
+    "voice": "bf_emma",
+    "text": "I'll watch the rear. Move up!",
+    "sha256": "f619d1e0228589674e20aef395995289433606f5e8e53a7bcbb4584235515a2c"
+  },
+  "board": {
+    "speaker": "UNIT-2",
+    "voice": "am_michael",
+    "text": "Roadblock clear. Back to the truck!",
+    "sha256": "ae3913f519fe563b07f962f6db70f721b10e6f354a6f353f9a6fb1e8950d1515"
+  },
+  "engine": {
+    "speaker": "Prakash",
+    "voice": "bm_daniel",
+    "text": "Engine's running. The seal held.",
+    "sha256": "a160e6ea6cad5e699a1206b268d4a85b68e46adc885e4f957f51c14c35421817"
+  },
+  "last": {
+    "speaker": "UNIT-4",
+    "voice": "bf_emma",
+    "text": "Rear clear. I'm coming in.",
+    "sha256": "b4c88941c7bdd020295bb07b9bbce093f58da930c3369a592724cf699da2a0d8"
+  }
+}
