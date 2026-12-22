@@ -1,0 +1,3 @@
+interface:
+  display_name: "Reality"
+  short_description: "Check Satpura movement, collisions and camera behavior"

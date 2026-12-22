@@ -60,6 +60,18 @@ export function title() {
     $('bindings').insertAdjacentHTML('beforeend', '<div>' + task + '<kbd>' + key + '</kbd></div>')
   }
   $('controls').onclick = () => $('help').showModal()
+  const gameUrl = document.querySelector('link[rel="canonical"]').href
+  let copyTimer
+  $('copyLink').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(gameUrl)
+      $('copyStatus').textContent = 'LINK COPIED'
+      clearTimeout(copyTimer)
+      copyTimer = setTimeout(() => { $('copyStatus').textContent = 'COPY LINK' }, 2400)
+    } catch {
+      window.prompt('Copy the public game link', gameUrl)
+    }
+  }
   $('pauseKeys').innerHTML = $('bindings').innerHTML
   $('close').onclick = () => $('help').close()
   $('help').onclick = (e) => {

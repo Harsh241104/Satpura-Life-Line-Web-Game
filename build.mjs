@@ -17,7 +17,7 @@ const result = await build({
 })
 const html = read('src/page.html')
   .replace('/* BUNDLE_CSS */', () => read('src/ui.css'))
-  .replace('@ART', () => fs.readFileSync('output/imagegen/pench.png').toString('base64'))
+  .replace('@ART', () => fs.readFileSync('output/imagegen/convoy.png').toString('base64'))
   .replace('@GAME', () => result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'))
   .replace('@LICENSE', () => read('node_modules/three/LICENSE'))
 if (

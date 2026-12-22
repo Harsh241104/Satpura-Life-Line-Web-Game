@@ -4,3 +4,4 @@ tests/test.html
 output/voice-tools/
 output/*.onnx
 output/*.bin
+output/recordings/

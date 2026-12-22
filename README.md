@@ -1,30 +1,39 @@
 # Operation Satpura Lifeline
-## Level 1 — The Pench Ambush
 
-An offline, cinematic browser FPS where UNIT-2 defends an armored convoy and secures the sealed cryo-vault.
+**[Play The Pench Ambush in your browser](https://harsh241104.github.io/Satpura-Life-Line-Web-Game/)** · [Offline ZIP](./Operation-Satpura-Lifeline-Level-1.zip) · [Title screen](./menu.jpg)
 
-Open **index.html** in a desktop browser with WebGL 2 and hardware acceleration. If you have the ZIP, extract it first. All art, speech, code and music run offline.
+[![Operation Satpura Lifeline - an armored convoy approaching a burning roadblock in the rain](./cover.jpg)](https://harsh241104.github.io/Satpura-Life-Line-Web-Game/)
 
-Choose **Start Mission** for a 32-second briefing and convoy sequence or **Skip Intro** for combat. During the sequence, Space skips to combat. Choose Medium before starting for a lower render resolution, bloom budget and shadow map size.
+The scout is out front, the escort is behind you and the cryo-vault is sealed. Get the convoy through the ambush on NH 44 and bring all five crew members out of Pench.
 
-Prakash is the sole driver of the armored truck carrying the sealed cryo-vault. He stays in the cab. You play UNIT-2. UNIT-3 wears the headphones, UNIT-4 carries a photograph and UNIT-5 rides in the front passenger seat. The same five people appear throughout the mission.
+## Start a round
 
-After the final drone falls, your score locks and the four operators board the truck. The counter starts with Prakash already at the wheel and ends at five. Space or **View Results** takes you straight to the debrief.
+Open https://harsh241104.github.io/Satpura-Life-Line-Web-Game/ on a desktop with a mouse, keyboard and WebGL 2. No account or installation is required. For offline play, extract the ZIP and open **index.html**. Choose **Graphics** to switch from High to Medium if the game runs slowly.
 
-| Control | Action |
+- **Start Mission** puts you at the wheel as Prakash. Hold **W** to follow the scout. Give covering fire as UNIT-2, then use **Space** or **F** to lift the sheet as UNIT-4.
+- **Combat Only** starts at the roadblock. **Retry Checkpoint** returns here after a defeat.
+- **Copy Link** copies the public game address from either edition.
+
+## Controls
+
+| Input | Action |
 |---|---|
-| WASD, Shift | Move, sprint |
-| Mouse, left click, right click | Aim, fire, aim down sights |
-| 1, 2, R | Rifle, pistol, reload |
-| Space | Dash or vault over low cover when there is room to land |
-| F | Knife takedown within 2.8 m while facing a hostile |
-| G | Throw a frag after eliminating the jammer |
-| P, M | Pause and show controls, toggle sound |
-| Esc | Release the mouse. Use the edges of the window to keep turning. Click to try pointer lock again. |
+| W, A, S, D | Move on foot. In the truck, accelerate with W, steer with A and D, and brake with S. |
+| Shift | Sprint |
+| Mouse | Look and aim. Move to the edges to turn if the browser cannot capture the pointer. |
+| Left click | Fire, strike with the knife or throw a grenade |
+| Right click | Reload |
+| Q, E | Cycle through rifle, pistol, knife and grenades |
+| Space | Jump, vault low cover or lift the sheet |
+| F | Lift the sheet, collect grenades or secure the parcel at the rear bay |
+| Esc, P | Pause and view controls. Press P or click Resume to continue. |
+| M | Toggle sound |
 
-Move up against a low barricade to duck. Aiming or firing exposes you. Armor regenerates after four seconds without taking a hit. Edge arrows point toward offscreen enemies. When the jammer goes down, radar comes back and two frag grenades unlock. Destroy all four drones to finish. Retry goes straight to the checkpoint after the crash.
+## Finish the mission
 
-Your displayed clear time excludes the intro and pauses. Each knife takedown subtracts five seconds from your time for ranking. Accuracy counts firearm hits divided by shots fired, rounded to a whole percent. You receive the best rank for which you meet both thresholds.
+Approach a barricade to duck. Armor starts regenerating after four seconds without a hit. Destroy the jammer to restore radar, then collect two grenades at the truck's rear bay with **F**. After the final drones fall, return to the bay and press **F** to secure the parcel. Wait for all five crew members to board, then hold **W** to drive through the green gate.
+
+The timer counts combat, the return to the truck and the escape drive. Each knife takedown deducts five seconds for ranking. Accuracy is the percentage of firearm shots that hit, rounded to the nearest whole percent. Both thresholds apply.
 
 | Rank | Adjusted time | Accuracy |
 |---|---|---|
@@ -35,7 +44,7 @@ Your displayed clear time excludes the intro and pauses. Each knife takedown sub
 
 ## Development
 
-The editable source is in `src/`. With Node.js and npm installed, run `npm ci` followed by `npm run build` to recreate the single-file release. Run `npm test` with Google Chrome installed to exercise a separate instrumented build. The test advances simulation time and aims the camera programmatically while using the game's raycasts and scoring. The production file excludes these test hooks.
+With Node.js and npm installed, run `npm ci` and `npm run build` to recreate the single-file release from `src/` and the convoy artwork. Run `npm test` with Chrome installed for the simulation tests and scripted mission. These use a separate instrumented build. The production HTML excludes the test hooks.
 
 Run `node tests/release.cjs` after rebuilding to check the offline file in installed Chrome and Edge. The release ZIP contains just index.html. Rebuilding the HTML leaves existing ZIPs unchanged. To refresh and check the submission in PowerShell, run the following from the project folder.
 
@@ -47,6 +56,16 @@ Expand-Archive -LiteralPath $zip -DestinationPath $check
 node tests/release.cjs (Join-Path $check 'index.html')
 ```
 
-The title and result screens use original art produced with the built-in image generation tool. The prompt and PNG are in `output/imagegen/`. All in-game models, surfaces, particles and music are built in code. The English dialogue was synthesized locally with Kokoro via kokoro-onnx. The game embeds the rendered clips in `src/voices/` and reads subtitles from `src/dialogue.json`. No speech model is needed to rebuild or play. Three.js is bundled under the MIT license, included in the HTML.
+## Publication
 
-The five identities, seats, duties and voice selections live in `src/crew.json`. For dialogue changes, run `$env:PYTHONPATH='output/voice-tools'` and `python output/record.py` in PowerShell with the local Kokoro model and voices installed. The build checks the recording manifest against the script, roster and MP3 contents.
+GitHub Pages serves the root of the main branch. Rebuild and commit the HTML and ZIP together. For artwork changes, run `node tests/cover.cjs` to capture the title screen and generate the linked cover. After deployment, verify the public build with fresh Chrome and Edge contexts.
+
+```sh
+node tests/release.cjs https://harsh241104.github.io/Satpura-Life-Line-Web-Game/
+```
+
+The public check compares the downloaded HTML with the local release, checks the sharing URL, starts the convoy and combat, and exercises pause, firing, reloading and weapon switching.
+
+## Assets
+
+The title and results use original artwork edited with the built-in image generation tool. The images and prompts are in `output/imagegen/`. The game draws its models, surfaces and effects in code and generates music and radio voices locally. Character roles live in `src/crew.json`. Subtitles and phonetic scores live in `src/dialogue.json`. The current build uses `src/radio.js` for speech. The earlier recordings in `src/voices/` are archived and are not bundled. The HTML includes the MIT license for Three.js.

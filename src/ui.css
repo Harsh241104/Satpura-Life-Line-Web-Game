@@ -234,8 +234,13 @@ footer {
   position: absolute;
   bottom: 5.5vh;
   left: var(--pad);
+  right: var(--pad);
   gap: 1.45em;
   font-size: clamp(11px, calc(0.96 * var(--s)), 18px);
+}
+#copyLink {
+  margin-left: auto;
+  text-shadow: 0 1px 4px #000;
 }
 footer button {
   font-size: 1em;
@@ -739,3 +744,40 @@ body[data-mode=extract] #ammoBox, #ring[hidden] {display:none}
 
 #guide{white-space:pre-line} #waypoint{top:16vh} #hint{top:10vh} body[data-mode="play"] #hint{top:6vh}
 body[data-mode="extract"] #hint{display:none}
+@media (max-height: 560px), (max-width: 650px) {
+  #quickKeys { display: none }
+  #menu p { margin: .7em 0 1em }
+}
+@media (max-height: 500px) {
+  header { top: 3vh }
+  footer { bottom: 3vh }
+  #logotype { width: min(30vw, 50vh) }
+}
+@media (max-height: 410px) {
+  #menu p, #place small { display: none }
+  #menu .actions { margin-top: 3vh }
+}
+@media (max-width: 650px) {
+  #poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #02090fd9, #02090f6b 62%, transparent);
+  }
+  #menu p { text-shadow: 0 1px 3px #000; color: white }
+  #place { gap: .5em; max-width: 36vw }
+  #menu .actions { gap: 8px }
+  #menu .actions button { padding: 0 .75em; gap: .4em }
+  #menu::after {
+    content: 'Play on desktop with a keyboard and mouse.';
+    display: block;
+    margin-top: 1em;
+    font-size: .8rem;
+    line-height: 1.5;
+    max-width: 80vw;
+    text-shadow: 0 1px 3px #000;
+  }
+}
+@media (max-height: 440px) {
+  #menu::after { display: none }
+}

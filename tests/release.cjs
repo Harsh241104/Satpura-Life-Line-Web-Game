@@ -1,29 +1,51 @@
 const { chromium } = require('@playwright/test')
 const assert = require('node:assert/strict')
-const url = require('url').pathToFileURL(require('path').resolve(process.argv[2] || 'index.html')).href
+const target = process.argv[2] || 'index.html'
+const live = target.startsWith('https://')
+const url = live ? new URL(target).href : require('url').pathToFileURL(require('path').resolve(target)).href
 ;(async () => {
   for (const channel of ['chrome', 'msedge']) {
     const b = await chromium.launch({ channel, headless: true, args: ['--enable-unsafe-swiftshader'] })
     try {
-      const p = await b.newPage({ viewport: { width: 1152, height: 648 } })
+      const context = await b.newContext({ viewport: { width: 1152, height: 648 } })
+      assert.deepEqual(await context.cookies(), [])
+      const p = await context.newPage()
       const errors = []
       p.on('pageerror', (e) => errors.push(e.message))
       p.on('console', (m) => {
         if (m.type() === 'error') errors.push(m.text())
       })
       p.on('request', (r) => {
-        if (/^https?:/.test(r.url())) errors.push(r.url())
+        if (/^https?:/.test(r.url()) && r.url() !== url) errors.push(r.url())
       })
       if (channel === 'msedge')
         await p.addInitScript(() => {
           HTMLCanvasElement.prototype.requestPointerLock = undefined
         })
-      await p.goto(url)
+      const response = await p.goto(url, { timeout: 60000 })
+      if (live) {
+        assert.equal(response.status(), 200)
+        assert.equal(p.url(), url)
+        const served = await response.body()
+        assert.ok(served.equals(require('fs').readFileSync('index.html')), 'Live build differs from index.html')
+        console.log(channel, 'signed out, exact release at', p.url())
+      }
       assert.equal(await p.evaluate(() => typeof window.probe), 'undefined')
       assert.equal(await p.locator('#hud').isVisible(), false)
       assert.equal(await p.locator('#menu').isVisible(), true)
       assert.equal(await p.locator('#poster').evaluate(el => getComputedStyle(el).backgroundImage.includes('data:image/png')), true)
       await p.screenshot({ path: 'tests/title-' + channel + '.png' })
+      const canonical = await p.locator('link[rel=canonical]').getAttribute('href')
+      if (live) assert.equal(canonical, url)
+      await p.evaluate(() => {
+        // Intercept the write to avoid replacing the user's system clipboard.
+        Object.defineProperty(navigator, 'clipboard', {
+          value: { writeText: async text => { window.copiedLink = text } }
+        })
+      })
+      await p.click('#copyLink')
+      assert.equal(await p.evaluate(() => window.copiedLink), canonical)
+      assert.equal(await p.locator('#copyStatus').textContent(), 'LINK COPIED')
       if (channel === 'msedge') {
         await p.click('#quality')
         await p.click('#skip', { timeout: 60000 })
@@ -62,7 +84,7 @@ const url = require('url').pathToFileURL(require('path').resolve(process.argv[2]
       await p.locator('#menu').waitFor()
       assert.equal(await p.locator('#hud').isVisible(), false)
       assert.deepEqual(errors, [])
-      console.log(channel, 'passed offline launch, rendering and runtime error checks')
+      console.log(channel, 'passed', live ? 'public' : 'offline', 'launch, rendering and runtime error checks')
     } finally {
       await b.close()
     }

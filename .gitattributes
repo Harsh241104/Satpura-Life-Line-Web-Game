@@ -1,0 +1,7 @@
+index.html text eol=lf
+src/*.html text eol=lf
+src/*.css text eol=lf
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.zip binary

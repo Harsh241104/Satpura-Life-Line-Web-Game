@@ -1,6 +1,18 @@
 # Operation Satpura Lifeline
 
-## Level 1 competition review
+## Published convoy edition
+
+[Play The Pench Ambush](https://harsh241104.github.io/Satpura-Life-Line-Web-Game/) in a desktop browser. Choose **Start Mission** and hold **W** to drive. Choose **Combat Only** for the roadblock checkpoint.
+
+The current edition has six acts. Prakash drives, UNIT-2 provides covering fire and UNIT-4 lifts the sheet and fights through the roadblock. After the last drone, return to the rear bay and press **F**. When all five are aboard, drive to the green gate. The game generates radio speech from the phonetic scores in the dialogue file.
+
+The current scripted test covers the opening drive, ambush, heave, defeat, checkpoint retry, four combat waves, 13 hostiles, grenade pickup, extraction, boarding and escape. The test controls aim and time. Its results do not measure human difficulty or hardware frame rate.
+
+Run `npm test`, then `npm run build` and `node tests/release.cjs`. For the published game, pass the public URL to the release test. See the [README](./README.md) for details.
+
+## Archived review of the earlier cinematic edition
+
+The following notes describe the previous build. Its crew assignments, intro, controls, speech and ending have since changed.
 
 One developer review using seven judging perspectives. The evidence comes from browser runs, rendered frames, code inspection and a scripted combat playthrough. No independent judges participated.
 
