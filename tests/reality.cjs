@@ -16,8 +16,23 @@ const url = require('url').pathToFileURL(require('path').resolve('tests/test.htm
     })
     await p.goto(url)
     await p.click('#quality')
+    await p.evaluate(() => {
+      const proto = AudioContext.prototype
+      const create = proto.createDynamicsCompressor
+      proto.createDynamicsCompressor = function () {
+        proto.createDynamicsCompressor = create
+        throw new Error('Simulate unavailable audio output')
+      }
+    })
     await p.click('#skip')
     await p.waitForFunction(() => window.probe.state().mode === 'play')
+    assert.equal(await p.locator('#radio span').textContent(),require('../src/dialogue.json').contact[1])
+    assert.equal(await p.evaluate(()=>probe.audio().currentLine),null)
+    await p.keyboard.press('p')
+    await p.click('#quit')
+    await p.click('#skip')
+    await p.waitForFunction(() => window.probe.state().mode === 'play')
+    assert.equal(Object.keys((await p.evaluate(()=>probe.voices())).lengths).length,30)
     const data = await p.evaluate(() => {
       const key = (code) => dispatchEvent(new KeyboardEvent('keydown', { code }))
       const ranks = [
@@ -62,6 +77,10 @@ const url = require('url').pathToFileURL(require('path').resolve('tests/test.htm
         throw Error('missing rear threat cues')
       probe.resetAt()
       probe.fire()
+      key('KeyE')
+      key('KeyQ')
+      probe.fire()
+      if (probe.state().shots !== 1) throw Error('weapon swap bypassed firing interval')
       document.querySelector('#world').dispatchEvent(new MouseEvent('mousedown',{button:2}))
       if(!probe.state().reload) throw Error('RMB did not reload')
       probe.simulate(60, 1.6)

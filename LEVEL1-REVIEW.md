@@ -4,7 +4,9 @@
 
 [Play The Pench Ambush](https://harsh241104.github.io/Satpura-Life-Line-Web-Game/) in a desktop browser. Choose **Start Mission** and hold **W** to drive. Choose **Combat Only** for the roadblock checkpoint.
 
-The current edition has six acts. Prakash drives, UNIT-2 provides covering fire and UNIT-4 lifts the sheet and fights through the roadblock. After the last drone, return to the rear bay and press **F**. When all five are aboard, drive to the green gate. The game generates radio speech from the phonetic scores in the dialogue file.
+The current edition has six acts. Prakash drives, UNIT-2 provides covering fire and UNIT-4 lifts the sheet and fights through the roadblock. After the last drone, return to the rear bay and press **F**. When all five are aboard, drive to the green gate. The game includes 30 synthetic Indian English voice clips for the five crew members.
+
+Regression checks cover the opening crosshair, quick taps during covering fire, the firing interval across weapon changes, squad positions at the camera handoff, rear bay prompts, holding the accelerator during boarding and resetting the parcel on replay. The audio check decodes each clip and checks its duration against its subtitle window.
 
 The current scripted test covers the opening drive, ambush, heave, defeat, checkpoint retry, four combat waves, 13 hostiles, grenade pickup, extraction, boarding and escape. The test controls aim and time. Its results do not measure human difficulty or hardware frame rate.
 

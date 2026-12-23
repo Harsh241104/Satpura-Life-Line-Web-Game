@@ -1,158 +1,362 @@
 {
-  "dispatch": {
-    "speaker": "UNIT-5",
-    "voice": "am_fenrir",
-    "text": "UNIT-2, report to Khadki Depot. We leave in five minutes.",
-    "sha256": "29467e5cfe65071377d5214dfdbe31fb8e497057edfc22807eceac4ad4962021"
-  },
   "brief": {
     "speaker": "Prakash",
-    "voice": "bm_daniel",
-    "text": "Prakash here. I'm driving the truck. Cryo-vault loaded and sealed.",
-    "sha256": "8e13b56712a8d09f69c6e7a4b710c82f66a8b928a15997a3cabe72453a68714c"
+    "text": "Vault sealed. Scout ahead, escort behind.",
+    "ipa": "v\u02c8\u0254\u02d0lt s\u02c8i\u02d0ld. sk\u02c8a\u028at \u0259h\u02c8\u025bd, \u02c8\u025bsk\u0254\u02d0\u027et b\u026ah\u02c8a\u026and.",
+    "voice": [
+      "hm_omega",
+      "bm_george",
+      0.75
+    ],
+    "speed": 1.0507,
+    "sha256": "62678af3c1ef72da7a72693f7944a8fde4eb69d0d4869047fed608b04deb1cd1"
   },
-  "photo": {
+  "side": {
+    "speaker": "UNIT-2",
+    "text": "Right side clear. Stay close.",
+    "ipa": "\u027e\u02c8a\u026at s\u02c8a\u026ad kl\u02c8\u026a\u0259\u027e. st\u02c8e\u026a kl\u02c8o\u028as.",
+    "voice": [
+      "hm_psi",
+      "am_michael",
+      0.78
+    ],
+    "speed": 1.0824,
+    "sha256": "acab81b9b8c29f3ba9e561d88e6a683e920699622176e73b9df0b2fd3f6755dc"
+  },
+  "rear": {
+    "speaker": "UNIT-3",
+    "text": "No one behind us.",
+    "ipa": "n\u02c8o\u028a w\u028cn b\u026ah\u02c8a\u026and \u028cs.",
+    "voice": [
+      "hm_omega",
+      "am_puck",
+      0.55
+    ],
+    "speed": 1.075,
+    "sha256": "fda80a2ddc5bad60ec7006e9ad5ba3e95d57fe69897d7f7f4cce7a63e1a08784"
+  },
+  "ready": {
+    "speaker": "UNIT-5",
+    "text": "Locked and ready.",
+    "ipa": "l\u02c8\u0252kt \u0259n \u027e\u02c8\u025bdi.",
+    "voice": [
+      "hm_psi",
+      "bm_lewis",
+      0.52
+    ],
+    "speed": 1.08,
+    "sha256": "a512387c57076a703e7fdd88411fccd67fadb7b3c42ba130a1a927cd4e9f6131"
+  },
+  "warning": {
     "speaker": "UNIT-4",
-    "voice": "bf_emma",
-    "text": "I promised her I'd call from Jabalpur.",
-    "sha256": "51ae13a99d2f00908fd5ad12e2e9a55df5aed5adb8e187b8a121357da1621fdd"
+    "text": "Prakash! Roadblock! Brake!",
+    "ipa": "p\u027e\u0259k\u02c8\u0251\u02d0\u0283! \u027e\u02c8o\u028adbl\u0252k! b\u027e\u02c8e\u026ak!",
+    "voice": [
+      "hf_alpha",
+      "af_heart",
+      0.73
+    ],
+    "speed": 1.025,
+    "sha256": "036da1468b3f00fa92ffb3bb57031aa0585f4c906ccb98f6a146b68aa675e983"
   },
-  "static": {
-    "speaker": "UNIT-5",
-    "voice": "am_fenrir",
-    "text": "Prakash, radio's dead.",
-    "sha256": "78356d6e7c9aad0bd37a18c3b37e3c8b78f856d477bafabc61b210724e045513"
-  },
-  "brace": {
+  "blast": {
     "speaker": "Prakash",
-    "voice": "bm_daniel",
-    "text": "Logs! Tanker across both lanes! Brace!",
-    "sha256": "a143709e27e0cad6756bddba1b8b400fe27ef6d0bfde3e99d7024f6341728653"
+    "text": "The scout\u2019s been hit! Everyone out!",
+    "ipa": "\u00f0\u0259 sk\u02c8a\u028ats b\u026an h\u02c8\u026at! \u02c8\u025bv\u027eiw\u028cn \u02c8a\u028at!",
+    "voice": [
+      "hm_omega",
+      "bm_george",
+      0.75
+    ],
+    "speed": 1.0,
+    "sha256": "590f5c2cbd038583fc59695e22762e836dad03fe89d1a81384195657b6e3eaa9"
   },
-  "down": {
-    "speaker": "Prakash",
-    "voice": "bm_daniel",
-    "text": "UNIT-2 is down!",
-    "sha256": "4daa1db624c728fe475d22d9cc4dcc5eb5caa361723818403bfc8bbe3adbb9e9"
+  "blind": {
+    "speaker": "UNIT-2",
+    "text": "I\u2019ll cover Prakash. Get to the truck!",
+    "ipa": "a\u026al k\u02c8\u028cv\u0259\u027e p\u027e\u0259k\u02c8\u0251\u02d0\u0283. \u0261\u02c8\u025bt t\u0259 \u00f0\u0259 t\u027e\u02c8\u028ck!",
+    "voice": [
+      "hm_psi",
+      "am_michael",
+      0.78
+    ],
+    "speed": 1.02,
+    "sha256": "cd887a463dc5bd3190dc198503955aed02dc1d5e71fb2b82e1387d79649cce39"
   },
-  "rescue": {
+  "second": {
     "speaker": "UNIT-5",
-    "voice": "am_fenrir",
-    "text": "I've got you. Stay with me!",
-    "sha256": "81651f7383e1739cbd6a9ef43bae56ab61e07d0750a1e7d430cba5b4261bafc3"
+    "text": "Rocket! Get down!",
+    "ipa": "\u027e\u02c8\u0252k\u026at! \u0261\u025bt d\u02c8a\u028an!",
+    "voice": [
+      "hm_psi",
+      "bm_lewis",
+      0.52
+    ],
+    "speed": 1.08,
+    "sha256": "bce86a45f1fd9e19ae16f8cf7de5faf25f30eb17451c80ac109a1d841a05f427"
+  },
+  "wall": {
+    "speaker": "UNIT-3",
+    "text": "Five, follow me! Behind the wall!",
+    "ipa": "f\u02c8a\u026av, f\u02c8\u0252lo\u028a mi\u02d0! b\u026ah\u02c8a\u026and \u00f0\u0259 w\u02c8\u0254\u02d0l!",
+    "voice": [
+      "hm_omega",
+      "am_puck",
+      0.55
+    ],
+    "speed": 1.075,
+    "sha256": "c2efd82e8ece73828c8433d36a65a59584ee2dbf9f44aa82c7af816a18fdeca7"
+  },
+  "parcel": {
+    "speaker": "Prakash",
+    "text": "Vault\u2019s safe. Where\u2019s Four?",
+    "ipa": "v\u02c8\u0254\u02d0lts s\u02c8e\u026af. w\u02c8\u025b\u0259\u027ez f\u02c8\u0254\u02d0\u0279?",
+    "voice": [
+      "hm_omega",
+      "bm_george",
+      0.75
+    ],
+    "speed": 1.0724,
+    "sha256": "1e0b9bca5325022fb798b5f04d6e4fe33bab6b81659f578cbfd773bae69fd6f1"
   },
   "rise": {
-    "speaker": "UNIT-3",
-    "voice": "am_puck",
-    "text": "My turn.",
-    "sha256": "09c7495099bda60845935479572209724f5ca9e7cc604d675718b0424ecabdb5"
-  },
-  "handoff": {
-    "speaker": "UNIT-3",
-    "voice": "am_puck",
-    "text": "UNIT-2, take point. I'll cover you.",
-    "sha256": "650d20f4fc51c3d71063614e49a50235c02bf77c9645e3a70d4339c4a3e8f0ca"
+    "speaker": "UNIT-4",
+    "text": "I\u2019m here. I\u2019m alright.",
+    "ipa": "a\u026am h\u02c8\u026a\u0259\u027e. a\u026am \u0254\u02d0l\u027e\u02c8a\u026at.",
+    "voice": [
+      "hf_alpha",
+      "af_heart",
+      0.73
+    ],
+    "speed": 1.025,
+    "sha256": "3811ddb2cc418614874f5c12da203bbb13037c7465ba3d7d751e905a2d83c2e0"
   },
   "contact": {
-    "speaker": "UNIT-5",
-    "voice": "am_fenrir",
-    "text": "Contact front! Get to the barrier!",
-    "sha256": "a1d43deb8f2ef63a7eade234197e00b9b54bebb94d873cb4b746c9a8e8bb4915"
+    "speaker": "UNIT-3",
+    "text": "Unit Four! Enemies at the wall!",
+    "ipa": "j\u02c8u\u02d0n\u026at f\u02c8\u0254\u02d0\u0279! \u02c8\u025bn\u0259miz \u00e6t \u00f0\u0259 w\u02c8\u0254\u02d0l!",
+    "voice": [
+      "hm_omega",
+      "am_puck",
+      0.55
+    ],
+    "speed": 1.075,
+    "sha256": "ea2c9a8025599c22606ed6124002d28032ae9335e33907dd067ed0cb84c944f2"
   },
   "jammer": {
-    "speaker": "UNIT-4",
-    "voice": "bf_emma",
-    "text": "See that red pulse? That's the jammer.",
-    "sha256": "d1e01422ae8a7e09c146c9f661bf2872d35de9e57c002c154de68bb7f6ff48a0"
+    "speaker": "UNIT-5",
+    "text": "Red antenna! Take out the jammer!",
+    "ipa": "\u027e\u02c8\u025bd \u00e6nt\u02c8\u025bn\u0259! t\u02c8e\u026ak a\u028at \u00f0\u0259 \u02a4\u02c8\u00e6m\u0259\u027e!",
+    "voice": [
+      "hm_psi",
+      "bm_lewis",
+      0.52
+    ],
+    "speed": 1.08,
+    "sha256": "3b68bd213bf2b3cdaa09ca8c6604b95fa2d07176984278cfe044b01557e8b19d"
   },
   "restored": {
-    "speaker": "UNIT-5",
-    "voice": "am_fenrir",
-    "text": "Radar's back. Frags live!",
-    "sha256": "37b5e084e384fc74a7fd395e34473228708435fe54bc659f55f906068abb240e"
+    "speaker": "Prakash",
+    "text": "Radar\u2019s back. Frags at the rear.",
+    "ipa": "\u027e\u02c8e\u026ad\u0251\u02d0\u027ez b\u02c8\u00e6k. f\u027e\u02c8\u00e6\u0261z \u00e6t \u00f0\u0259 \u027e\u02c8\u026a\u0259\u027e.",
+    "voice": [
+      "hm_omega",
+      "bm_george",
+      0.75
+    ],
+    "speed": 1.0,
+    "sha256": "c565aa23e567c7d7ee0bc114164c3e87b8261e2bcaf9a19ea14f7a3d2fc83ef8"
   },
   "heavy": {
-    "speaker": "UNIT-5",
-    "voice": "am_fenrir",
-    "text": "Commander at the tanker. Aim for the visor!",
-    "sha256": "e441b3dbf704f1a21adef04e22fda6fc01a836e1da515b942dae09ffd0776033"
+    "speaker": "UNIT-2",
+    "text": "Commander by the tanker! Aim for the visor!",
+    "ipa": "k\u0259m\u02c8\u0251\u02d0nd\u0259\u027e ba\u026a \u00f0\u0259 t\u02c8\u00e6\u014bk\u0259\u027e! \u02c8e\u026am f\u0259\u027e \u00f0\u0259 v\u02c8a\u026az\u0259\u027e!",
+    "voice": [
+      "hm_psi",
+      "am_michael",
+      0.78
+    ],
+    "speed": 1.02,
+    "sha256": "38bb46dcd4363cbe554735d0ab22d2641549c3250d06541f392967ba670b2038"
   },
   "drones": {
-    "speaker": "UNIT-3",
-    "voice": "am_puck",
-    "text": "Drones! Watch your flanks!",
-    "sha256": "ba02c9f290244732498c47a6a85943b845d7bf70b56abd03bf6c27dc630e1598"
+    "speaker": "UNIT-5",
+    "text": "Drones overhead!",
+    "ipa": "d\u027e\u02c8o\u028anz o\u028av\u0259\u027eh\u02c8\u025bd!",
+    "voice": [
+      "hm_psi",
+      "bm_lewis",
+      0.52
+    ],
+    "speed": 1.08,
+    "sha256": "6e959616de9c06aba2f916576dde91845181f9ad1c1bfd4c68bdebf7d364150a"
   },
   "clear": {
     "speaker": "Prakash",
-    "voice": "bm_daniel",
-    "text": "All five aboard. Vault secure. Next stop, Jabalpur.",
-    "sha256": "1048cfcdfc606ea404bc5acdac4a4dbbc107366a4bce659d5ef4bfaf863b8814"
+    "text": "All five safe. The vault is secure.",
+    "ipa": "\u02c8\u0254\u02d0l f\u02c8a\u026av s\u02c8e\u026af. \u00f0\u0259 v\u02c8\u0254\u02d0lt \u026az s\u026akj\u02c8\u028a\u0259\u027e.",
+    "voice": [
+      "hm_omega",
+      "bm_george",
+      0.75
+    ],
+    "speed": 1.0,
+    "sha256": "dbea78e0d63930bb49fd2f9d7120e602a1eb4566259725d82676a11733f9df55"
   },
   "lost": {
-    "speaker": "UNIT-4",
-    "voice": "bf_emma",
-    "text": "UNIT-2? Come in, UNIT-2!",
-    "sha256": "0b5cca0df50e79cdb1c0666f2397e1d868c96f89773830248ff4168218c0986f"
+    "speaker": "UNIT-3",
+    "text": "Four? Can you hear me?",
+    "ipa": "f\u02c8\u0254\u02d0\u027e? k\u00e6n ju\u02d0 h\u02c8\u026a\u0259\u027e mi\u02d0?",
+    "voice": [
+      "hm_omega",
+      "am_puck",
+      0.55
+    ],
+    "speed": 1.075,
+    "sha256": "1e6ea1c538a69c8261a9e9e7d957cb2b0f504fcf5920bcd0877e741d2a7abb5c"
   },
   "cover": {
-    "speaker": "UNIT-5",
-    "voice": "am_fenrir",
-    "text": "Keep your head down. Let your armour recharge.",
-    "sha256": "84ebd1d312b57b0edaf15f6fb333ca75192db07a51ca7814a866043d19364f04"
+    "speaker": "UNIT-2",
+    "text": "Take cover! Let your armour recharge.",
+    "ipa": "t\u02c8e\u026ak k\u02c8\u028cv\u0259\u027e! l\u025bt j\u0254\u02d0\u027e \u02c8\u0251\u02d0\u027em\u0259\u027e \u027ei\u02d0\u02a7\u02c8\u0251\u02d0\u027e\u02a4.",
+    "voice": [
+      "hm_psi",
+      "am_michael",
+      0.78
+    ],
+    "speed": 1.02,
+    "sha256": "5867de277044a891829954126319c59d33cf98c363bf47a1442c3b161beb3da3"
   },
   "frag": {
-    "speaker": "UNIT-2",
-    "voice": "am_michael",
+    "speaker": "UNIT-4",
     "text": "Frag out!",
-    "sha256": "798b05b686e1f374c1e7adf2f4edfd260ee37f1b02ac251c4e833c38a9be46a8"
+    "ipa": "f\u027e\u02c8\u00e6\u0261 \u02c8a\u028at!",
+    "voice": [
+      "hf_alpha",
+      "af_heart",
+      0.73
+    ],
+    "speed": 1.025,
+    "sha256": "e741e0e5cedd48d01b5dd1cf004a7622af21111738b40f7291b011a7376a393a"
   },
   "knife": {
-    "speaker": "UNIT-2",
-    "voice": "am_michael",
+    "speaker": "UNIT-4",
     "text": "One down.",
-    "sha256": "684e987f669b5225594ee23a6bd60fec37e22c86981f4b05adde9655537dfb43"
+    "ipa": "w\u02c8\u028cn d\u02c8a\u028an.",
+    "voice": [
+      "hf_alpha",
+      "af_heart",
+      0.73
+    ],
+    "speed": 1.025,
+    "sha256": "a43c53f29295fa34a3ce39a0320e058b075c15e4e944690a95aa91c7f2797182"
   },
   "reload": {
-    "speaker": "UNIT-2",
-    "voice": "am_michael",
+    "speaker": "UNIT-4",
     "text": "Reloading!",
-    "sha256": "b36e7b7b84d6c0f3245a286751c813929d0b72c65344c38c06ee05983ba5b93b"
+    "ipa": "\u027ei\u02d0l\u02c8o\u028ad\u026a\u014b!",
+    "voice": [
+      "hf_alpha",
+      "af_heart",
+      0.73
+    ],
+    "speed": 1.025,
+    "sha256": "92da93c44b1761a06ab2ce1c9f79b6dc61af043f1d8ef48e57b55e96b2d2e523"
   },
   "sweep": {
     "speaker": "UNIT-3",
-    "voice": "am_puck",
-    "text": "They're cutting across the road!",
-    "sha256": "5b01df32353eb187fe9d686f1494b365157cb80c752ab943af5e38c10c1ec3f7"
+    "text": "They\u2019re crossing the road!",
+    "ipa": "\u00f0\u025b\u0259\u027e k\u027e\u02c8\u0252s\u026a\u014b \u00f0\u0259 \u027e\u02c8o\u028ad!",
+    "voice": [
+      "hm_omega",
+      "am_puck",
+      0.55
+    ],
+    "speed": 1.075,
+    "sha256": "b59007682776e5a9103b9ea6b9c1f7279a4f893f29ff042a8126845669c70d6f"
   },
   "flank": {
-    "speaker": "UNIT-4",
-    "voice": "bf_emma",
-    "text": "Check your six!",
-    "sha256": "5308429d82be744dc10b5018d50b3ce9e573798df5f96d992d7ec44a48fbbb22"
+    "speaker": "UNIT-5",
+    "text": "Watch your back!",
+    "ipa": "w\u02c8\u0252\u02a7 j\u0254\u02d0\u027e b\u02c8\u00e6k!",
+    "voice": [
+      "hm_psi",
+      "bm_lewis",
+      0.52
+    ],
+    "speed": 1.08,
+    "sha256": "b4737729f7a6810e31c226df4a62b96fdbe76059b660a7acbea98a3a19025fac"
   },
   "scan": {
-    "speaker": "UNIT-4",
-    "voice": "bf_emma",
-    "text": "I'll watch the rear. Move up!",
-    "sha256": "f619d1e0228589674e20aef395995289433606f5e8e53a7bcbb4584235515a2c"
+    "speaker": "UNIT-3",
+    "text": "I\u2019ve got your back. Move up!",
+    "ipa": "a\u026av \u0261\u0252t j\u0254\u02d0\u027e b\u02c8\u00e6k. m\u02c8u\u02d0v \u02c8\u028cp!",
+    "voice": [
+      "hm_omega",
+      "am_puck",
+      0.55
+    ],
+    "speed": 1.075,
+    "sha256": "dd5e895bcd8540b21e18f23c677c2604946243d838b5dcd25629d4aa6c1e8d89"
+  },
+  "extract": {
+    "speaker": "Prakash",
+    "text": "Unit Four, secure the parcel at the rear bay!",
+    "ipa": "j\u02c8u\u02d0n\u026at f\u02c8\u0254\u02d0\u0279, s\u026akj\u02c8\u028a\u0259\u027e \u00f0\u0259 p\u02c8\u0251\u02d0\u027es\u0259l \u00e6t \u00f0\u0259 \u027e\u02c8\u026a\u0259\u027e b\u02c8e\u026a!",
+    "voice": [
+      "hm_omega",
+      "bm_george",
+      0.75
+    ],
+    "speed": 1.0,
+    "sha256": "3b4e5144063a5de4c3c4466dd11b4b6fa67bfaae72ab3ebb8b6e9f2ea9434c9f"
   },
   "board": {
-    "speaker": "UNIT-2",
-    "voice": "am_michael",
-    "text": "Roadblock clear. Back to the truck!",
-    "sha256": "ae3913f519fe563b07f962f6db70f721b10e6f354a6f353f9a6fb1e8950d1515"
+    "speaker": "UNIT-4",
+    "text": "Parcel locked. Everyone aboard!",
+    "ipa": "p\u02c8\u0251\u02d0\u027es\u0259l l\u02c8\u0252kt. \u02c8\u025bv\u027eiw\u028cn \u0259b\u02c8\u0254\u02d0\u027ed!",
+    "voice": [
+      "hf_alpha",
+      "af_heart",
+      0.73
+    ],
+    "speed": 1.025,
+    "sha256": "e77cdbfd77f2c18bef4009b8003ba2508039a8bbc8280b6fc24779e21fd1ad27"
   },
   "engine": {
     "speaker": "Prakash",
-    "voice": "bm_daniel",
-    "text": "Engine's running. The seal held.",
-    "sha256": "a160e6ea6cad5e699a1206b268d4a85b68e46adc885e4f957f51c14c35421817"
+    "text": "Starting up. Clear the right lane!",
+    "ipa": "st\u02c8\u0251\u02d0\u027et\u026a\u014b \u02c8\u028cp. kl\u02c8\u026a\u0259\u027e \u00f0\u0259 \u027e\u02c8a\u026at l\u02c8e\u026an!",
+    "voice": [
+      "hm_omega",
+      "bm_george",
+      0.75
+    ],
+    "speed": 1.0,
+    "sha256": "9f4012c03d33f9a3107bdf2e6fe4d9e7619a19a122400a638bd2cfe5acbb5868"
   },
   "last": {
-    "speaker": "UNIT-4",
-    "voice": "bf_emma",
-    "text": "Rear clear. I'm coming in.",
-    "sha256": "b4c88941c7bdd020295bb07b9bbce093f58da930c3369a592724cf699da2a0d8"
+    "speaker": "UNIT-5",
+    "text": "We\u2019re in! Shut the door!",
+    "ipa": "w\u026a\u0259\u027e \u02c8\u026an! \u0283\u02c8\u028ct \u00f0\u0259 d\u02c8\u0254\u02d0\u027e!",
+    "voice": [
+      "hm_psi",
+      "bm_lewis",
+      0.52
+    ],
+    "speed": 1.08,
+    "sha256": "7f29c984be4a017ac6183bb5407ffcad2cad16654f30af45a845b87f428e89df"
+  },
+  "escape": {
+    "speaker": "Prakash",
+    "text": "All five aboard! Through the green gate!",
+    "ipa": "\u02c8\u0254\u02d0l f\u02c8a\u026av \u0259b\u02c8\u0254\u02d0\u027ed! \u03b8\u027e\u02c8u\u02d0 \u00f0\u0259 \u0261\u027e\u02c8i\u02d0n \u0261\u02c8e\u026at!",
+    "voice": [
+      "hm_omega",
+      "bm_george",
+      0.75
+    ],
+    "speed": 1.0,
+    "sha256": "f35ad2a822d921f923c1a42c694c1c99a94e17dc34d681001bbb2e02367c7209"
   }
 }

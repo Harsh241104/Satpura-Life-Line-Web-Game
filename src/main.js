@@ -29,6 +29,7 @@ import { environment } from './world.js'
 import { rendererFor, effects } from './render.js'
 import dialogue from './dialogue.json'
 import * as audio from './audio.js'
+import { inspectVoices } from './radio.js'
 import { $, title, radar } from './ui.js'
 title()
 const scene = new T.Scene(),
@@ -84,10 +85,14 @@ function switchTo(actor){
     actor===side?'[ SWITCH → UNIT-2 // DRIVER-SIDE OP ]':'[ SWITCH → UNIT-4 // EARPHONE OP ]'
 }
 function change(val) {
+  const keepMovement = (mode === 'play' && val === 'extract') ||
+    (mode === 'recover' && val === 'play') || (mode === 'boarding' && val === 'escape')
   mode = document.body.dataset.mode = val
   const actNumber={drive:1,impact:2,suppress:2,scatter:3,recover:4,play:5,extract:6,boarding:6,escape:6}
   if(actNumber[val])setAct(actNumber[val])
-  release()
+  if (keepMovement) releasePointer()
+  else release()
+  if (val === 'suppress') $('reticle').style.setProperty('--spread', '11px')
   if(val!=='extract') {yaw=0;pitch=val==='suppress'?-.024:0}
   $('prompt').textContent=$('guide').textContent=$('waypoint').textContent=''
   $('ring').setAttribute('hidden','')
@@ -157,6 +162,7 @@ let wave,
   reload,
   fireClock,
   knife,
+  takedownActive = false,
   dash,
   dashWait,
   hitStop,
@@ -371,10 +377,11 @@ function reset(playMusic) {
   boardTime=0
   hatch(env.van,0)
   env.van.wheel.rotation.z=0
-  release()
+  if (playMusic) release()
   clearTransient()
   resetPoses()
   lowWarning = false
+  takedownActive = false
   nextStep = calloutWait = 0
   heldFrag.visible=false
   env.clearLane(false)
@@ -425,7 +432,7 @@ function reset(playMusic) {
   env.van.roof.visible=true
   pos.copy(start)
   rearGuard(actors)
-  crawl(photo,0,0);crawl(quiet,1,0)
+  crawl(photo,0,1);crawl(quiet,1,1)
   for(const a of squad){
     a.kick=0
     a.aboard=false
@@ -507,7 +514,8 @@ function strike(e, damage, blade = false, player = true) {
     if (blade) melee++
     if (!enemies.some((a) => a.alive)) {
       if (wave === 3) beginExtraction()
-      else delay = 1.72
+      // Let the radar restoration line finish when the jammer falls last.
+      else delay = wave === 1 ? Math.max(1.72, msgTime) : 1.72
     }
   }
 }
@@ -539,7 +547,7 @@ function tossGrenade() {
   projectile.visible = true
   projectile.position.copy(at(hero, 1.43)).addScaledVector(right(), 0.18)
   expose = 0.54
-  // A mouse turn and G can arrive between two rendered frames.
+  // A mouse turn and a throw can arrive between two rendered frames.
   shoulder(0)
   const target = targetAtCursor().end
   velocity.copy(target).sub(projectile.position).clampLength(0, 28).divideScalar(1.24)
@@ -653,6 +661,7 @@ function takedown() {
       }
     }
   if (!target) {
+    takedownActive = false
     notice('KNIFE  /  GET CLOSER', 0.65)
     knife=.31
     audio.sfx('throw')
@@ -662,6 +671,7 @@ function takedown() {
   yaw = Math.atan2(-diff.x, -diff.z)
   moveBody(pos, diff.normalize().multiplyScalar(Math.max(0, d - 0.94)))
   queuedShot = false
+  takedownActive = true
   knife = 0.49
   hitStop = 0.092
   shake = 0.07
@@ -671,7 +681,7 @@ function takedown() {
   strike(target, 999, true)
 }
 function takeDamage(e) {
-  if (grace > 0 || (dash > 0 && vault) || knife > 0 || ended) return
+  if (grace > 0 || (dash > 0 && vault) || (knife > 0 && takedownActive) || ended) return
   const n = e.role === 'heavy' ? 13 : e.air ? 8 : 9
   hp = Math.max(0, hp - Math.max(n - armor, 0))
   armor = Math.max(0, armor - n)
@@ -944,7 +954,7 @@ function support(dt, threats) {
     if (enemy) face(a, enemy.root.position)
     a.kick = Math.max(0, a.kick - dt)
     if(a!==side&&advance<1){
-      crawl(a,i-1,advance,smooth(.64,1,advance))
+      crawl(a,i-1,1,smooth(.64,1,advance))
       if(a===shooter) supportClock=Math.max(supportClock,.12)
       continue
     }
@@ -991,7 +1001,7 @@ function gameplay(dt) {
   actionTime -= dt
   if (lastHit > 4) armor = Math.min(65, armor + dt * 12)
   if (lastHit > 6) hp = Math.min(100, hp + dt * 4)
-  if (actionTime <= 0) $('action').textContent = crouch > 0.85 ? 'IN COVER  /  AIM TO PEEK' : ''
+  if (actionTime <= 0) $('action').textContent = crouch > 0.85 ? 'IN COVER  /  FIRE TO PEEK' : ''
   waveTime += dt
   calloutWait -= dt
   if (hp < 40 && !lowWarning && msgTime <= 0 && calloutWait <= 0) {
@@ -1041,16 +1051,19 @@ function waypoint(){
     direction+'   REAR BAY   ·   '+Math.ceil(d)+' M   /   '+(extracting?'EXTRACT':'FRAGS')
 }
 function interact(){
-  if(pos.distanceTo(bay)>=1.92||dash>0){
-    notice('MOVE TO THE GREEN REAR BAY MARKER')
+  if (mode === 'play' && (jammed || supplied)) {
+    notice(jammed ? 'ELIMINATE THE JAMMER FIRST' : 'BAY EMPTY')
+    audio.sfx('locked')
     return
   }
+  // The waypoint already updates direction and range every frame.
+  if(pos.distanceTo(bay)>=1.92)return
+  if(dash>0){notice('LAND FIRST',dash);return}
   if(mode==='extract')return beginBoarding()
-  if(jammed||supplied){notice(jammed?'LOCKED  /  SIGNAL JAMMED':'BAY EMPTY');audio.sfx('locked');return}
   supplied=true;frags=2
   audio.sfx('latch')
   env.road.zone.visible=false
-  notice('2 FRAGS   /   Q OR E TO EQUIP')
+  notice(gun===3?'2 FRAGS   /   LEFT CLICK TO THROW':'2 FRAGS   /   Q OR E TO EQUIP')
   waypoint()
 }
 function hud() {
@@ -1275,6 +1288,7 @@ function clearTransient() {
   audio.clearEffects()
 }
 function beginFilm(){
+  supplied=parcelLocked=false
   clearTransient()
   resetPoses()
   hideFoes()
@@ -1364,9 +1378,10 @@ addEventListener('blur',()=>{
 })
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused&&active())pause()})
 function cycle(step){
+  if (knife > 0) return
   gun=(gun+step+4)%4
   queuedShot=shooting=false
-  reload=fireClock=knife=0
+  reload=0
   if(gun===3&&!supplied){
     notice(jammed?'LOCKED  /  ELIMINATE JAMMER':'LOCKED  /  F AT REAR BAY')
     audio.sfx('locked')
@@ -1403,7 +1418,10 @@ $('world').onmousedown=e=>{
     return
   }
   if(e.button!==0)return
-  if(mode==='suppress')shooting=true
+  if(mode==='suppress'){
+    shooting=true
+    story.shoot()
+  }
   if(mode==='play'){
     shooting=gun<2
     shoulder(0);fire()
@@ -1488,6 +1506,7 @@ if (TEST)
       seated:a.seat, kick:a.kick||0, uuid:a.root.uuid
     })),
     audio: audio.audioState,
+    voices: inspectVoices,
     moveTo(x,z){pos.set(x,0,z);hero.root.position.copy(pos);shoulder(0)},
     resetAt(x = -1, z = 7.56, angle = 0) {
       release()

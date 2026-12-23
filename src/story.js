@@ -80,6 +80,8 @@ export function director({env,cam,actors,opening,squad,fx,blast,light,sheet,port
   }
   function startDrive(escape=false){
     speed=steer=gear=0;started=false;signalled=false
+    heat=fireWait=suppressed=loading=rounds=0
+    heave=null
     if(!escape){
       firstHit=secondHit=null
       road.wreck(false)
@@ -257,7 +259,8 @@ export function director({env,cam,actors,opening,squad,fx,blast,light,sheet,port
     camera(eye,eye.clone().add(dir),57)
     foot(side,-2,14.1,heading,0,0,held?.04:.6)
     side.rig.rotation.x=h-.13;armPose(side,side.primary,loading?Math.sin(PI*loading/1.29):0)
-    fireWait-=dt
+    fireWait -= dt
+    if (!held || loading) fireWait = Math.max(0, fireWait)
     if(loading>0){
       loading=Math.max(0,loading-dt)
       if(!loading)rounds=30
@@ -267,7 +270,7 @@ export function director({env,cam,actors,opening,squad,fx,blast,light,sheet,port
     if(held&&fireWait<=0&&!loading){
       if(rounds){
         burst(side,eye.clone().addScaledVector(dir,31),true)
-        fireWait=.093;rounds--
+        fireWait += .093;rounds--
         if(lined){heat=Math.min(1,heat+.102);suppressed++}
         if(rounds===3)audio.sfx('dry')
       }else reload()
@@ -404,5 +407,6 @@ export function director({env,cam,actors,opening,squad,fx,blast,light,sheet,port
       case 'escape':drive(dt);break
     }
   }
-  return {startDrive,update,lift,reload,state:()=>({time,stage,speed,heat,rounds,loading,heave,firstHit,secondHit})}
+  return {startDrive,update,lift,reload,shoot:()=>suppress(0,true),
+    state:()=>({time,stage,speed,heat,rounds,loading,heave,firstHit,secondHit})}
 }

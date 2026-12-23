@@ -1,6 +1,6 @@
 # Operation Satpura Lifeline
 
-**[Play The Pench Ambush in your browser](https://harsh241104.github.io/Satpura-Life-Line-Web-Game/)** · [Offline ZIP](./Operation-Satpura-Lifeline-Level-1.zip) · [Title screen](./menu.jpg)
+**[Play The Pench Ambush in your browser](https://harsh241104.github.io/Satpura-Life-Line-Web-Game/)** · [Offline ZIP](./Operation-Satpura-Lifeline-Level-1.zip) · [Hear the crew](https://harsh241104.github.io/Satpura-Life-Line-Web-Game/crew-preview.mp3) · [Title screen](./menu.jpg)
 
 [![Operation Satpura Lifeline - an armored convoy approaching a burning roadblock in the rain](./cover.jpg)](https://harsh241104.github.io/Satpura-Life-Line-Web-Game/)
 
@@ -68,4 +68,12 @@ The public check compares the downloaded HTML with the local release, checks the
 
 ## Assets
 
-The title and results use original artwork edited with the built-in image generation tool. The images and prompts are in `output/imagegen/`. The game draws its models, surfaces and effects in code and generates music and radio voices locally. Character roles live in `src/crew.json`. Subtitles and phonetic scores live in `src/dialogue.json`. The current build uses `src/radio.js` for speech. The earlier recordings in `src/voices/` are archived and are not bundled. The HTML includes the MIT license for Three.js.
+The title and results use original artwork edited with the built-in image generation tool. The images and prompts are in `output/imagegen/`. The game draws its models, surfaces and effects in code and generates music locally. The HTML includes the MIT license for Three.js.
+
+### Crew voices
+
+The five crew members speak Indian English. The 30 radio lines were synthesized locally with Kokoro using blends of Hindi and English voices. The game embeds MP3s from `src/voices/`, lowers music and effects during speech, and displays matching subtitles. Audio plays offline without a speech service or model download. The preview plays Prakash, UNIT-2, UNIT-3, UNIT-5 and UNIT-4 in that order.
+
+Character roles live in `src/crew.json`. Each entry in `src/dialogue.json` contains the speaker, subtitle, time in seconds and pronunciation. The build verifies the recording manifest and file hashes. Rebuilding the game requires only the committed clips.
+
+To regenerate dialogue, install kokoro-onnx, numpy, soundfile and lameenc in a Python environment. Place `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` in `output/`. Run `python output/record.py` from the project root. Review the results in `output/recordings/`, place the new lines and manifest in `src/voices/`, and copy `crew-preview.mp3` to the project root. Run the mission tests to verify decoding and timing.

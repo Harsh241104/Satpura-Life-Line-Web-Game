@@ -1,10 +1,20 @@
 import fs from 'node:fs'
+import { createHash } from 'node:crypto'
 import { build } from 'esbuild'
 const read = (p) => fs.readFileSync(p, 'utf8')
 const crew = JSON.parse(read('src/crew.json'))
 const lines = JSON.parse(read('src/dialogue.json'))
-for(const [id,[speaker,text,seconds]] of Object.entries(lines)){
-  if(!crew[speaker] || !text || !(seconds>0)) throw Error('Invalid dialogue '+id)
+const manifest = JSON.parse(read('src/voices/manifest.json'))
+const recordings = {}
+for (const [id, [speaker, text, seconds, ipa]] of Object.entries(lines)) {
+  const clip = fs.readFileSync('src/voices/' + id + '.mp3')
+  const info = manifest[id]
+  if (!crew[speaker] || !text || !(seconds > 0) || !ipa ||
+      info?.speaker !== speaker || info.text !== text || info.ipa !== ipa ||
+      info.sha256 !== createHash('sha256').update(clip).digest('hex')) {
+    throw Error('Missing or stale recording for ' + id)
+  }
+  recordings[id] = clip.toString('base64')
 }
 const result = await build({
   entryPoints: ['src/main.js'],
@@ -13,7 +23,7 @@ const result = await build({
   minify: true,
   target: 'es2020',
   legalComments: 'inline',
-  define: { TEST: String(process.argv.includes('--test')) },
+  define: { TEST: String(process.argv.includes('--test')), VOICE_CLIPS: JSON.stringify(recordings) },
 })
 const html = read('src/page.html')
   .replace('/* BUNDLE_CSS */', () => read('src/ui.css'))

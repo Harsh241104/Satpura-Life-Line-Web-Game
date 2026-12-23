@@ -1,5 +1,5 @@
 import dialogue from './dialogue.json'
-import {profiles,synth} from './radio.js'
+import { loadVoices, recording } from './radio.js'
 // Audio is scheduled on the hardware clock, independently of cinematic time dilation.
 let ctx,
   master,
@@ -17,38 +17,47 @@ let ctx,
   muted = false
 let speech,
   musicBus,
+  effectsBus,
   channel,
   weather,
   diesel, tires, wind, chirpTime=0
-const clips=new Map(), transients=new Set(), notesPlaying=new Set()
-export function voice(id) {
+const transients=new Set(), notesPlaying=new Set()
+let request = 0, currentLine = null
+const radioTones = { Prakash: 540, 'UNIT-2': 1830, 'UNIT-3': 810, 'UNIT-4': 1260, 'UNIT-5': 2160 }
+export async function voice(id) {
+  const ticket = ++request
+  currentLine = null
   speech?.stop()
   speech=null
   if(!ctx)return
   musicBus.gain.cancelScheduledValues(ctx.currentTime)
   musicBus.gain.setTargetAtTime(1,ctx.currentTime,.13)
+  effectsBus.gain.setTargetAtTime(1,ctx.currentTime,.13)
   if(!id)return
-  const line=dialogue[id]
-  const [speaker]=line
-  const [base,,squelch]=profiles[speaker]
-  if(!clips.has(id))clips.set(id,synth(ctx,line))
+  const buffer = await recording(id)
+  // A quit, retry or newer callout can arrive while the MP3 is decoding.
+  if (ticket !== request || !buffer) return
+  currentLine = id
+  const [speaker] = dialogue[id]
+  const squelch = radioTones[speaker]
   const src=ctx.createBufferSource()
   speech=src
-  src.buffer=clips.get(id)
-  channel.frequency.value=base*1.2
+  src.buffer=buffer
   src.connect(channel)
-  hiss(squelch,1.7,.14,.29)
-  tone('sine',squelch,squelch*1.07,.085,.085)
-  if(speaker==='UNIT-5')tone('sine',squelch*1.2,squelch,.078,.069,0,.089)
-  musicBus.gain.setTargetAtTime(.24,ctx.currentTime,.026)
+  hiss(squelch,1.7,.085,.12)
+  tone('sine',squelch,squelch*1.07,.055,.035)
+  musicBus.gain.setTargetAtTime(.18,ctx.currentTime,.018)
+  effectsBus.gain.setTargetAtTime(.52,ctx.currentTime,.018)
   src.onended=()=>{
     if(speech!==src)return
     speech=null
+    currentLine=null
     musicBus.gain.setTargetAtTime(1,ctx.currentTime,.15)
+    effectsBus.gain.setTargetAtTime(1,ctx.currentTime,.15)
   }
   src.start(ctx.currentTime+.045)
 }
-export const audioState=()=>({voices:[...clips.keys()],notes:notesPlaying.size,effects:transients.size,playing,cutoff:filter?.frequency.value,muted})
+export const audioState=()=>({currentLine,notes:notesPlaying.size,effects:transients.size,playing,cutoff:filter?.frequency.value,muted})
 function track(source, out) {
   const set = out === master ? transients : notesPlaying
   set.add(source)
@@ -69,7 +78,7 @@ function tone(type, f, end, dur, vol, pan = 0, delay = 0, out = master, when, at
   if (!ctx) return
   const t = (when ?? ctx.currentTime) + delay,
     o = ctx.createOscillator(),
-    env = gain(out, 0)
+    env = gain(out === master ? effectsBus : out, 0)
   o.type = type
   o.frequency.setValueAtTime(f, t)
   o.frequency.exponentialRampToValueAtTime(end, t + dur * 0.8)
@@ -91,7 +100,7 @@ function hiss(f, q, dur, vol, delay = 0, out = master, when, pan = 0) {
     src = ctx.createBufferSource(),
     b = ctx.createBiquadFilter(),
     p = ctx.createStereoPanner(),
-    g = gain(out, vol)
+    g = gain(out === master ? effectsBus : out, vol)
   src.buffer = noise
   b.type = 'bandpass'
   b.frequency.value = f
@@ -109,7 +118,7 @@ function hiss(f, q, dur, vol, delay = 0, out = master, when, pan = 0) {
 function bed(f, q) {
   const src = ctx.createBufferSource(),
     b = ctx.createBiquadFilter(),
-    g = gain(master, 0)
+    g = gain(effectsBus, 0)
   b.type = 'bandpass'
   b.frequency.value = f
   b.Q.value = q
@@ -134,9 +143,20 @@ export function audioStart() {
     if (!Context) return
     try {
       ctx = new Context()
-    } catch {
+      setupAudio()
+    } catch (error) {
+      // A browser may expose Web Audio but fail to initialize one of its nodes.
+      // Leave the mission playable with subtitles and allow the next launch to retry.
+      ctx?.close?.().catch(() => {})
+      ctx = null
+      console.warn('Audio unavailable. Continuing with subtitles.', error)
       return
     }
+  }
+  ctx.resume().catch(() => {})
+}
+function setupAudio() {
+    loadVoices(ctx)
     const limiter = ctx.createDynamicsCompressor()
     limiter.threshold.value = -13
     limiter.ratio.value = 5
@@ -149,14 +169,15 @@ export function audioStart() {
     filter.type = 'lowpass'
     filter.Q.value = 0.65
     musicBus = gain(master, 1)
+    effectsBus = gain(master, 1)
     filter.connect(musicBus)
     channel = ctx.createBiquadFilter()
     channel.type = 'highpass'
-    channel.frequency.value = 210
+    channel.frequency.value = 90
     const radio = ctx.createBiquadFilter()
-    radio.frequency.value = 5300
+    radio.frequency.value = 8400
     channel.connect(radio)
-    radio.connect(gain(master, 1.65))
+    radio.connect(gain(master, 1.5))
     tires=bed(3910,.75)
     wind=bed(290,.51)
     score = gain(filter, 0)
@@ -170,8 +191,6 @@ export function audioStart() {
     fire = bed(340, 0.45)
     weather = bed(3700, 0.48)
     setInterval(schedule, 32)
-  }
-  ctx.resume().catch(() => {})
 }
 export function mute() {
   muted = !muted

@@ -18,6 +18,18 @@ const url = live ? new URL(target).href : require('url').pathToFileURL(require('
       p.on('request', (r) => {
         if (/^https?:/.test(r.url()) && r.url() !== url) errors.push(r.url())
       })
+      await p.addInitScript(() => {
+        // Observe actual scheduled mono voice clips, excluding the looping noise bed.
+        window.spoken = []
+        const start = AudioBufferSourceNode.prototype.start
+        AudioBufferSourceNode.prototype.start = function (...args) {
+          const result = start.apply(this, args)
+          if (!this.loop && this.buffer && this.buffer.duration < 3.8) {
+            window.spoken.push(document.querySelector('#radio span').textContent)
+          }
+          return result
+        }
+      })
       if (channel === 'msedge')
         await p.addInitScript(() => {
           HTMLCanvasElement.prototype.requestPointerLock = undefined
@@ -55,6 +67,7 @@ const url = live ? new URL(target).href : require('url').pathToFileURL(require('
         assert.match(await p.locator('#task').textContent(), /FOLLOW THE SCOUT/)
         await p.keyboard.down('w')
         await p.waitForFunction(()=>parseInt(document.querySelector('#detail').textContent)>4)
+        assert.ok((await p.evaluate(()=>spoken)).includes(require('../src/dialogue.json').brief[1]))
         await p.keyboard.up('w')
         await p.screenshot({path:'tests/convoy-release.png'})
         await p.keyboard.press('Escape')
@@ -66,6 +79,7 @@ const url = live ? new URL(target).href : require('url').pathToFileURL(require('
       }
       await p.waitForFunction(()=>document.querySelector('#progress').textContent.includes('0:01'),null,{timeout:90000})
       assert.equal(await p.locator('#radio strong').textContent(),'UNIT-3')
+      assert.ok((await p.evaluate(()=>spoken)).includes(require('../src/dialogue.json').contact[1]))
       if(channel==='msedge')assert.match(await p.locator('#hint').textContent(),/FREE AIM/)
       await p.keyboard.press('Escape')
       await p.locator('#pause').waitFor()

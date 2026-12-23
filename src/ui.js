@@ -75,8 +75,11 @@ export function title() {
   $('pauseKeys').innerHTML = $('bindings').innerHTML
   $('close').onclick = () => $('help').close()
   $('help').onclick = (e) => {
-    if (e.target === $('help') && e.clientX < $('help').getBoundingClientRect().left) $('help').close()
+    const {left, right, top, bottom} = $('help').getBoundingClientRect()
+    if (e.target === $('help') && (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom))
+      $('help').close()
   }
+  $('pauseSound').textContent = 'Audio on · M to mute'
   $('soundButton').onclick = () => {
     const muted = mute()
     $('soundIcon').setAttribute('href', muted ? '#mute' : '#sound')
